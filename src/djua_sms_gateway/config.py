@@ -344,6 +344,8 @@ class HttpConfig:
     retry_base_seconds: float = 2.0
     retry_max_seconds: float = 300.0
     batch_limit: int = 10
+    # Ajouté en fin de dataclass : les constructions positionnelles restent valides.
+    components_url: str | None = None
 
     @staticmethod
     def _validate_url(name: str, value: str) -> str:
@@ -372,6 +374,8 @@ class HttpConfig:
         self._validate_url("HTTP_BACKEND_URL", self.backend_url)
         if self.events_url:
             self._validate_url("HTTP_EVENTS_URL", self.events_url)
+        if self.components_url:
+            self._validate_url("HTTP_COMPONENTS_URL", self.components_url)
         if self.timeout_seconds <= 0:
             raise ValueError("HTTP_TIMEOUT_SECONDS must be > 0")
         if self.retry_base_seconds <= 0:
@@ -427,6 +431,7 @@ class HttpConfig:
             retry_base_seconds=_env_float("HTTP_RETRY_BASE_SECONDS", 2.0),
             retry_max_seconds=_env_float("HTTP_RETRY_MAX_SECONDS", 300.0),
             batch_limit=_env_int("HTTP_BATCH_LIMIT", 10),
+            components_url=os.getenv("HTTP_COMPONENTS_URL", "").strip() or None,
         ).validate()
 
 

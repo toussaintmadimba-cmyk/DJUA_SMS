@@ -582,3 +582,23 @@ Le contrat D2T2 se vérifie champ par champ : ordre et largeur des bits, échell
 **Exemple DJUA_SMS :**
 
 Commit `fb9e962` sur `TEST` : les `.env` réels sortent du suivi, seuls les `.example` restent versionnés ; la clé de `DJUA-KIN-000001` a été régénérée dans `gateway.env` et dans `iot_box/src/secrets.h`.
+
+---
+
+## Routage par topic et priorité d'outbox
+
+**Rencontré dans :**
+
+`storage/repository.py` (`list_pending_http_outbox`), `services/http_outbox_worker.py` (`_url_for`)
+
+**Pourquoi il existe ici :**
+
+Le worker HTTP ne reconstruit jamais le message : il lit le topic déjà stocké pour décider de l'ordre d'envoi et de l'URL. Les événements (`/geofence/events`, `/components/events`) passent avant la télémétrie.
+
+**À retenir :**
+
+Ajouter un type de message revient à choisir son topic ; le topic pilote ensuite priorité et URL. Une règle de topic écrite à deux endroits (SQL et Python) doit être modifiée aux deux.
+
+**Exemple DJUA_SMS :**
+
+Un D2C arrivé après 20 télémétries est quand même le premier POST du lot (`tests/integration/test_http_d2c_flow.py`).

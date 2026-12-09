@@ -1,0 +1,265 @@
+{
+  "protocol": "D2C",
+  "description": "Vecteurs de conformite D2C partages firmware (iot_box/tests/d2c) et passerelle (DJUA_SMS/tests/vectors). Cle de test publique 00..1F, jamais utilisable en production.",
+  "test_key_hex": "000102030405060708090A0B0C0D0E0F101112131415161718191A1B1C1D1E1F",
+  "valid": [
+    {
+      "name": "boot_full_state_gps_no_fix",
+      "frame": {
+        "device": "DJUA-KIN-000001",
+        "sequence": 12300,
+        "rtc": 1765280000,
+        "uptime": 30000,
+        "changed": 0,
+        "state": 111,
+        "faults": 589824,
+        "csq": 99,
+        "flags": 3
+      },
+      "wire": "D2C,DJUA-KIN-000001,9HO,T702RK,N5C,00,33,CN40,2R,03,4HbinyT6RV0",
+      "septets": 63,
+      "signed": true
+    },
+    {
+      "name": "battery_and_ac_lost",
+      "frame": {
+        "device": "DJUA-KIN-000001",
+        "sequence": 12345,
+        "rtc": 1765281600,
+        "uptime": 3600000,
+        "changed": 5,
+        "state": 122,
+        "faults": 8,
+        "csq": 18,
+        "flags": 1
+      },
+      "wire": "D2C,DJUA-KIN-000001,9IX,T70400,255S0,05,3E,8,I,01,cm7X9uxsaME",
+      "septets": 61,
+      "signed": true
+    },
+    {
+      "name": "ac_lost_sensor_ok_low_voltage",
+      "frame": {
+        "device": "DJUA-KIN-000001",
+        "sequence": 12346,
+        "rtc": 1765281600,
+        "uptime": 3600000,
+        "changed": 4,
+        "state": 123,
+        "faults": 0,
+        "csq": 18,
+        "flags": 1
+      },
+      "wire": "D2C,DJUA-KIN-000001,9IY,T70400,255S0,04,3F,0,I,01,q2hbt_wQVL4",
+      "septets": 61,
+      "signed": true
+    },
+    {
+      "name": "gsm_found_rtc_invalid",
+      "frame": {
+        "device": "DJUA-KIN-000001",
+        "sequence": 12350,
+        "rtc": null,
+        "uptime": 7200000,
+        "changed": 64,
+        "state": 95,
+        "faults": 0,
+        "csq": 7,
+        "flags": 0
+      },
+      "wire": "D2C,DJUA-KIN-000001,9J2,-,4ABK0,1S,2N,0,7,00,zSG2CIypOlU",
+      "septets": 56,
+      "signed": true
+    },
+    {
+      "name": "solar_sensor_io_dc_timeout",
+      "frame": {
+        "device": "DJUA-KIN-000001",
+        "sequence": 99999,
+        "rtc": 1765281600,
+        "uptime": 3600000,
+        "changed": 10,
+        "state": 117,
+        "faults": 36928,
+        "csq": 31,
+        "flags": 1
+      },
+      "wire": "D2C,DJUA-KIN-000001,255R,T70400,255S0,0A,39,SHS,V,01,GlLuV0bLPtA",
+      "septets": 64,
+      "signed": true
+    },
+    {
+      "name": "not_installed_solar_disabled",
+      "frame": {
+        "device": "DJUA-KIN-000001",
+        "sequence": 5,
+        "rtc": 1765281600,
+        "uptime": 3600000,
+        "changed": 1,
+        "state": 124,
+        "faults": 20,
+        "csq": 0,
+        "flags": 1
+      },
+      "wire": "D2C,DJUA-KIN-000001,5,T70400,255S0,01,3G,K,0,01,RuMC5FKXTW4",
+      "septets": 59,
+      "signed": true
+    },
+    {
+      "name": "worst_case_size",
+      "frame": {
+        "device": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "sequence": 4294967295,
+        "rtc": 4102444799,
+        "uptime": 4294967295,
+        "changed": 31,
+        "state": 96,
+        "faults": 642252,
+        "csq": 99,
+        "flags": 1
+      },
+      "wire": "D2C,AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA,1Z141Z3,1VUHMNZ,1Z141Z3,0V,2O,DRKC,2R,01,u_TJmpBHDcY",
+      "septets": 89,
+      "signed": true
+    },
+    {
+      "name": "development_unsigned",
+      "frame": {
+        "device": "DJUA-KIN-000001",
+        "sequence": 12345,
+        "rtc": 1765281600,
+        "uptime": 3600000,
+        "changed": 16,
+        "state": 111,
+        "faults": 589824,
+        "csq": 18,
+        "flags": 1
+      },
+      "wire": "D2C,DJUA-KIN-000001,9IX,T70400,255S0,0G,33,CN40,I,01,-",
+      "septets": 54,
+      "signed": false
+    }
+  ],
+  "invalid": [
+    {
+      "name": "reserved_flag_bit",
+      "wire": "D2C,DJUA-KIN-000001,9IX,T70400,255S0,05,3E,8,I,05,cgka2Bi0V7E",
+      "firmware_error": "INVALID_FLAGS",
+      "gateway_error": "INVALID_FLAGS"
+    },
+    {
+      "name": "boot_with_changes",
+      "wire": "D2C,DJUA-KIN-000001,9IX,T70400,255S0,05,3E,8,I,03,o3ynYtp-A5k",
+      "firmware_error": "FLAG_DEPENDENCY",
+      "gateway_error": "FLAG_DEPENDENCY"
+    },
+    {
+      "name": "change_without_bits",
+      "wire": "D2C,DJUA-KIN-000001,9IX,T70400,255S0,00,3E,8,I,01,W8MHwcr1QI0",
+      "firmware_error": "FLAG_DEPENDENCY",
+      "gateway_error": "FLAG_DEPENDENCY"
+    },
+    {
+      "name": "rtc_absent_but_flagged",
+      "wire": "D2C,DJUA-KIN-000001,9IX,-,255S0,05,3E,8,I,01,1GzdZGVMZaM",
+      "firmware_error": "FLAG_VALUE_MISMATCH",
+      "gateway_error": "FLAG_VALUE_MISMATCH"
+    },
+    {
+      "name": "rtc_present_not_flagged",
+      "wire": "D2C,DJUA-KIN-000001,9IX,T70400,255S0,05,3E,8,I,00,ats9rHmM56Y",
+      "firmware_error": "FLAG_VALUE_MISMATCH",
+      "gateway_error": "FLAG_VALUE_MISMATCH"
+    },
+    {
+      "name": "present_component_with_fault",
+      "wire": "D2C,DJUA-KIN-000001,9IX,T70400,255S0,05,3F,8,I,01,D6Ih9cgCu04",
+      "firmware_error": "FLAG_VALUE_MISMATCH",
+      "gateway_error": "FLAG_VALUE_MISMATCH"
+    },
+    {
+      "name": "csq_out_of_range",
+      "wire": "D2C,DJUA-KIN-000001,9IX,T70400,255S0,05,3E,8,1E,01,ai_9IMf0n64",
+      "firmware_error": "OUT_OF_RANGE",
+      "gateway_error": "OUT_OF_RANGE"
+    },
+    {
+      "name": "gps_fault_not_allowed",
+      "wire": "D2C,DJUA-KIN-000001,9IX,T70400,255S0,0L,2Y,5MA0,I,01,GXc86Pwj3U4",
+      "firmware_error": "OUT_OF_RANGE",
+      "gateway_error": "OUT_OF_RANGE"
+    },
+    {
+      "name": "fault_nibble_reserved",
+      "wire": "D2C,DJUA-KIN-000001,9IX,T70400,255S0,05,3E,D,I,01,YOS8HHLJHws",
+      "firmware_error": "OUT_OF_RANGE",
+      "gateway_error": "OUT_OF_RANGE"
+    },
+    {
+      "name": "faults_over_20_bits",
+      "wire": "D2C,DJUA-KIN-000001,9IX,T70400,255S0,05,3E,MH34,I,01,dQ-JzxenmxM",
+      "firmware_error": "OUT_OF_RANGE",
+      "gateway_error": "OUT_OF_RANGE"
+    },
+    {
+      "name": "changed_over_7_bits",
+      "wire": "D2C,DJUA-KIN-000001,9IX,T70400,255S0,3K,3E,8,I,01,5krQ4LKemys",
+      "firmware_error": "OUT_OF_RANGE",
+      "gateway_error": "OUT_OF_RANGE"
+    },
+    {
+      "name": "changed_not_fixed_width",
+      "wire": "D2C,DJUA-KIN-000001,9IX,T70400,255S0,5,3E,8,I,01,8rxCoPTUOyY",
+      "firmware_error": "NON_CANONICAL_BASE36",
+      "gateway_error": "NON_CANONICAL_BASE36"
+    },
+    {
+      "name": "sequence_leading_zero",
+      "wire": "D2C,DJUA-KIN-000001,09IX,T70400,255S0,05,3E,8,I,01,0BJoNcKAoXU",
+      "firmware_error": "NON_CANONICAL_BASE36",
+      "gateway_error": "NON_CANONICAL_BASE36"
+    },
+    {
+      "name": "sequence_zero",
+      "wire": "D2C,DJUA-KIN-000001,0,T70400,255S0,05,3E,8,I,01,Kc2jRuM9PtQ",
+      "firmware_error": "OUT_OF_RANGE",
+      "gateway_error": "OUT_OF_RANGE"
+    },
+    {
+      "name": "lowercase_base36",
+      "wire": "D2C,DJUA-KIN-000001,9ix,T70400,255S0,05,3E,8,I,01,Srkiia-scwk",
+      "firmware_error": "NON_CANONICAL_BASE36",
+      "gateway_error": "INVALID_BASE36"
+    },
+    {
+      "name": "missing_field",
+      "wire": "D2C,DJUA-KIN-000001,9IX,T70400,255S0,05,3E,8,I,WciDWlu7RjU",
+      "firmware_error": "INVALID_FIELDS",
+      "gateway_error": "FIELD_COUNT"
+    },
+    {
+      "name": "lowercase_device",
+      "wire": "D2C,djua-kin-000001,9IX,T70400,255S0,05,3E,8,I,01,fgy9GAlqUZY",
+      "firmware_error": "INVALID_DEVICE",
+      "gateway_error": "INVALID_DEVICE_ID"
+    },
+    {
+      "name": "bad_hmac",
+      "wire": "D2C,DJUA-KIN-000001,9IX,T70400,255S0,05,3E,8,I,01,AAAAAAAAAAA",
+      "firmware_error": "AUTH_INVALID",
+      "gateway_error": "AUTH_INVALID"
+    },
+    {
+      "name": "short_auth",
+      "wire": "D2C,DJUA-KIN-000001,9IX,T70400,255S0,05,3E,8,I,01,AAAA",
+      "firmware_error": "AUTH_INVALID",
+      "gateway_error": "INVALID_AUTH"
+    },
+    {
+      "name": "whitespace",
+      "wire": "D2C,DJUA-KIN-000001,9IX,T70400,255S0 ,05,3E,8,I,01,ytIf8e9C_c0",
+      "firmware_error": "NON_GSM7",
+      "gateway_error": "D2_CHARSET"
+    }
+  ]
+}

@@ -697,7 +697,11 @@ class SmsRepository:
         if due_before is not None:
             sql += " AND (o.http_next_attempt_at IS NULL OR o.http_next_attempt_at <= ?)"
             params.append(due_before)
-        sql += " ORDER BY CASE WHEN o.topic LIKE '%/geofence/events' THEN 0 ELSE 1 END, o.id"
+        # Les événements (geofence, composants D2C) passent avant la télémétrie.
+        sql += (
+            " ORDER BY CASE WHEN o.topic LIKE '%/geofence/events'"
+            " OR o.topic LIKE '%/components/events' THEN 0 ELSE 1 END, o.id"
+        )
         if limit is not None:
             if limit <= 0:
                 return []

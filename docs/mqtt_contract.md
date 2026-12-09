@@ -467,3 +467,13 @@ D2:<device_id>:<sequence_base36>
 La séquence est partagée entre D2T, D2T2 et D2E.
 
 **À VALIDER END-TO-END** : le backend DJUA réel n'a pas encore été validé avec le nouveau groupe `dc_load`.
+
+## 19. D2C : état des composants
+
+Topic : `djua/test/<kit_id>/components/events`, QoS 1, retain false. Publié tel quel par l'outbox, comme `telemetry` et `geofence/events`.
+
+Le payload porte `protocol: "D2C"`, `message_id`, `sequence`, `kit_id`, `uptime_ms`, `gateway_received_at`, `boot`, `components` (7 entrées `present` / `changed`, plus `fault_code` / `fault` pour batterie, solaire, AC, charges DC et GPS), `gsm_signal.csq` (`null` si inconnu), `validity.rtc`, `auth_status`, et `timestamp` / `timezone` si la RTC est valide. `timestamp` est l'heure de **détection** du boîtier.
+
+Format, exemples et règles : [sms_protocol_d2c.md](sms_protocol_d2c.md). Exploitation côté backend : [backend_spec_d2c.md](backend_spec_d2c.md).
+
+**À VALIDER END-TO-END** : le backend DJUA réel ne traite pas encore ce topic ; il le reçoit via `djua/test/+/#` puis l'ignore.

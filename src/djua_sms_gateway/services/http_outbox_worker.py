@@ -147,11 +147,12 @@ class HttpOutboxWorker:
 
     def _url_for(self, outbox: OutboxRecord) -> str:
         """Route l'événement vers l'URL dédiée aux alertes ou la télémétrie, avec substitution dynamique du device_id."""
-        base_url = (
-            self.config.events_url or self.config.backend_url
-            if outbox.topic.endswith("/geofence/events")
-            else self.config.backend_url
-        )
+        if outbox.topic.endswith("/geofence/events"):
+            base_url = self.config.events_url or self.config.backend_url
+        elif outbox.topic.endswith("/components/events"):
+            base_url = self.config.components_url or self.config.backend_url
+        else:
+            base_url = self.config.backend_url
         device_id = self._extract_device_id(outbox)
         if not device_id:
             return base_url

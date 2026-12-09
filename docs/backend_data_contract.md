@@ -911,3 +911,55 @@ D2E  -> inchangé
 Le backend n'a jamais à décoder le payload Base64URL compact : cette responsabilité appartient à DJUA_SMS.
 
 **La compatibilité du backend réel avec le JSON D2T2 et le nouveau bloc dc_load reste à valider end-to-end.**
+
+# Contrat D2C ajouté
+
+D2C signale la perte et le retour des composants du kit. Il ne modifie ni D1, ni D2T, ni D2T2, ni D2E.
+
+## Topic
+
+```text
+djua/test/<kit_id>/components/events
+```
+
+## Payload
+
+```json
+{
+  "protocol": "D2C",
+  "message_id": "D2:DJUA-KIN-000001:9IX",
+  "sequence": 12345,
+  "kit_id": "DJUA-KIN-000001",
+  "uptime_ms": 3600000,
+  "gateway_received_at": "2025-12-09T12:00:07+00:00",
+  "timestamp": "2025-12-09T13:00:00+01:00",
+  "timezone": "GMT+1",
+  "boot": false,
+  "components": {
+    "battery": {"present": false, "changed": true, "fault_code": 8, "fault": "RANGE"},
+    "solar": {"present": true, "changed": false, "fault_code": 0, "fault": "NONE"},
+    "ac": {"present": false, "changed": true, "fault_code": 0, "fault": "NONE"},
+    "dc_loads": {"present": true, "changed": false, "fault_code": 0, "fault": "NONE"},
+    "gps": {"present": true, "changed": false, "fault_code": 0, "fault": "NONE"},
+    "rtc": {"present": true, "changed": false},
+    "gsm": {"present": true, "changed": false}
+  },
+  "gsm_signal": {"csq": 18},
+  "validity": {"rtc": true},
+  "auth_status": "VERIFIED"
+}
+```
+
+- `components.*.present` est l'état complet ; `changed` marque les composants qui viennent de changer.
+- `timestamp` est l'heure de détection du boîtier ; il est absent si `validity.rtc` vaut false.
+- Aucun champ n'est inventé : tout provient de la trame SMS, sauf `gateway_received_at` et `auth_status`.
+
+## Idempotence
+
+`message_id` suit la même règle que D2T/D2T2/D2E, et la séquence est partagée entre ces quatre trames. Une réémission identique ne crée pas de seconde outbox ; un contenu différent avec le même `message_id` est un `MESSAGE_ID_CONFLICT`.
+
+## Exploitation
+
+Règles serveur (jour/nuit solaire, onduleur inféré, cause batterie, durées de panne, ordre des messages, chien de garde) : [backend_spec_d2c.md](backend_spec_d2c.md).
+
+**À VALIDER END-TO-END** : le backend DJUA réel ne consomme pas encore D2C.
