@@ -169,6 +169,23 @@ Ces éléments ne sont pas des bugs automatiquement ; ce sont des zones à conna
 - le schéma SQLite est versionné `1`, mais aucun mécanisme de migration au-delà de cette première version n'est encore implémenté ;
 - le timezone D1/MQTT est actuellement couplé au contrat GMT+1.
 
+## Session du 2026-12-09 — compatibilité et sécurité
+
+Travail réalisé sur la branche `TEST` (commit `fb9e962`) :
+
+- contrat D2T2 comparé avec le firmware `iot_box` : format, plages et calcul HMAC identiques ;
+- fichiers `.env` contenant les clés HMAC sortis du suivi Git ;
+- rotation de la clé de `DJUA-KIN-000001` (passerelle + `iot_box/src/secrets.h`).
+
+| Concept | Statut | Remarque |
+| --- | --- | --- |
+| Contrat de protocole entre deux dépôts | À VÉRIFIER | Expliqué, pas encore vérifié par checkpoint |
+| `.gitignore` vs `git rm --cached` | À APPRENDRE | Les `.env` avaient été commités malgré la règle `.gitignore` |
+| Rotation d'un secret exposé | À VÉRIFIER | Clé de `DJUA-TEST-20261006-A` et `x-device-token` encore à changer |
+| `git fetch`, branche locale / distante | À REVOIR | Question posée deux fois |
+
+Points restant ouverts : reflasher la box, redémarrer la passerelle, sauvegarder `gateway.env` sur le Raspberry Pi avant le prochain `git pull`.
+
 ## Premier checkpoint
 
 Répondre sans chercher à réciter du code.

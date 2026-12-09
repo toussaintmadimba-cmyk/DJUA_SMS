@@ -540,3 +540,45 @@ SQLite : mqtt_outbox PENDING -> nouvelle publication
 **Exemple DJUA_SMS :**
 
 `DjuaSmsGateway.startup()` récupère les SMS modem stockés avant de poursuivre la boucle normale.
+
+---
+
+## Contrat de protocole entre deux dépôts
+
+**Rencontré dans :**
+
+`protocol/d2t2.py` (ici) et `iot_box/src/communication/d2t2_codec.cpp` (firmware)
+
+**Pourquoi il existe ici :**
+
+Le firmware C++ encode le SMS, la passerelle Python le décode. Deux programmes écrits séparément doivent appliquer exactement les mêmes règles.
+
+**À retenir :**
+
+Le contrat D2T2 se vérifie champ par champ : ordre et largeur des bits, échelles, plages, flags, calcul HMAC. Un seul écart et tous les messages sont rejetés. `docs/sms_protocol_d2t2.md` est la référence commune.
+
+**Exemple DJUA_SMS :**
+
+`D2T2_LAYOUT` et le tableau `specs[]` du firmware décrivent les mêmes 25 champs dans le même ordre.
+
+---
+
+## Secrets hors de Git et rotation de clé
+
+**Rencontré dans :**
+
+`.gitignore`, `config/gateway*.env`, `.env.test`
+
+**Pourquoi il existe ici :**
+
+`D2_HMAC_KEYS_JSON` contient la clé qui authentifie les SMS d'un boîtier. Commitée et poussée, elle permet à n'importe qui ayant accès au dépôt de forger un SMS accepté.
+
+**À retenir :**
+
+- `.gitignore` empêche d'*ajouter* un fichier, il ne retire pas un fichier déjà suivi : il faut `git rm --cached`, qui garde le fichier sur le disque.
+- Sur un autre clone (Raspberry Pi), le `pull` de ce commit *supprime* le fichier : le sauvegarder avant.
+- Un secret publié reste dans l'historique : on ne le cache pas, on le remplace (rotation), des deux côtés en même temps.
+
+**Exemple DJUA_SMS :**
+
+Commit `fb9e962` sur `TEST` : les `.env` réels sortent du suivi, seuls les `.example` restent versionnés ; la clé de `DJUA-KIN-000001` a été régénérée dans `gateway.env` et dans `iot_box/src/secrets.h`.
